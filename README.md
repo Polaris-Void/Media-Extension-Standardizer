@@ -14,6 +14,8 @@ Two batch scripts walk the folder they sit in and **all its subfolders**, renami
 [![Persian and English](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#features)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#license)
 
+**Direct download (V6):** [Image.to.JPG.bat](https://github.com/Polaris-Void/Media-Extension-Standardizer/releases/download/V6/Image.to.JPG.bat) · [Video.to.MP4.bat](https://github.com/Polaris-Void/Media-Extension-Standardizer/releases/download/V6/Video.to.MP4.bat) · [Media-Extension-Standardizer.zip](https://github.com/Polaris-Void/Media-Extension-Standardizer/releases/download/V6/Media-Extension-Standardizer.zip)
+
 </div>
 
 ---
@@ -25,7 +27,8 @@ Two batch scripts walk the folder they sit in and **all its subfolders**, renami
 - **44 video extensions** → `.mp4`; `.mp4` is left alone
 - **Conflict-safe** — `photo.png` next to an existing `photo.jpg` becomes `photo (1).jpg`
 - Per-file `[OK]` / `[DUP]` / `[FAIL]` log and a final count summary
-- File names containing `!` survive intact (delayed expansion handled carefully)
+- File names containing `!` survive intact, including in the conflict-suffix branch (delayed expansion stays off)
+- **Counts and confirms first** — shows how many files will be renamed and asks `Y/N` before touching anything
 
 ## Requirements
 
@@ -34,7 +37,7 @@ Windows 10/11, standard user rights (administrator only if the files live in pro
 ## Usage
 
 1. ⚠️ Read the warning below first. Then copy **`Image to JPG.bat`** and/or **`Video to MP4.bat`** into the top folder of the collection to rename.
-2. Double-click the script. It processes its own folder and **every subfolder** immediately — there is no preview or confirmation.
+2. Double-click the script. It first counts the matching files and shows the folder, the count and a warning, and renames **nothing** until you confirm with `Y` (answer `N` or close the window to cancel). The scripts live in the `Media-Extension-Standardizer` folder of this repository / ZIP; the single-file V6 assets are the same scripts named `Image.to.JPG.bat` and `Video.to.MP4.bat`.
 3. Read the `[OK]/[DUP]/[FAIL]` log and the summary counts before the window closes (10 seconds).
 
 ## What it changes
@@ -49,9 +52,10 @@ Windows 10/11, standard user rights (administrator only if the files live in pro
 ## Safety
 
 - 🚨 **This renames extensions — it does NOT convert formats.** A PNG renamed to `.jpg` is still PNG data with a lying name. Many viewers sniff the real format and open it anyway; others, and most upload forms, editors and players, will reject or mishandle it. If you need real JPG/MP4 files, use a converter (e.g. FFmpeg / ImageMagick) instead.
-- ⚠️ **No confirmation, no dry run, no undo.** The moment it starts, every matching file in the whole subtree is renamed. Test on a copy of a small folder first, and keep a backup of anything irreplaceable.
+- ⚠️ **Confirmation first, but no undo.** The script counts the matching files and asks before renaming anything; once you confirm, every matching file in the whole subtree is renamed and there is no undo log. Test on a copy of a small folder first, and keep a backup of anything irreplaceable.
+- ⚠️ Subfolders are walked recursively; a junction inside the tree may be followed into its target, and hidden/system matching files may be skipped. Do not confirm in a tree containing junctions that point outside it.
 - ⚠️ Do not run it in a folder tree containing app/game assets, photo libraries managed by software, or anything that references files by name — those references will break.
-- Locked or read-only files report `[FAIL]` and are left unchanged.
+- Locked files or files without rename permission report `[FAIL]` (the message lists the possible causes) and the script exits non-zero if any file failed. A read-only attribute alone does **not** stop a rename — such files are renamed like any other.
 
 ## FAQ
 
