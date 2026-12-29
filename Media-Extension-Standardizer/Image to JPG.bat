@@ -20,7 +20,7 @@ set "duplicates=0"
 set "failed=0"
 echo.
 echo  [START]  Image Extension Standardizer
-echo  [DIR]    %~dp0  (including all subfolders)
+echo  [DIR]    "%~dp0"  (including all subfolders)
 echo  ============================================================
 echo.
 for /r "%~dp0" %%f in (
@@ -84,10 +84,10 @@ goto :eof
 :: their literal "!" characters; only the suffix counter uses it.
 if not exist "%~2%~3.jpg" (
 ren "%~1" "%~3.jpg" 2>nul && (
-echo  [OK]     %~nx1  --^>  %~3.jpg
+echo  [OK]     "%~nx1"  --^>  "%~3.jpg"
 set /a "count+=1"
 ) || (
-echo  [FAIL]   %~nx1  --  Access denied or file locked
+echo  [FAIL]   "%~nx1"  --  Access denied or file locked
 set /a "failed+=1"
 )
 goto :eof
@@ -101,10 +101,10 @@ goto RUN_loop
 )
 endlocal & set "RJ_SUFFIX=%suffix%"
 ren "%~1" "%~3 (%RJ_SUFFIX%).jpg" 2>nul && (
-echo  [DUP]    %~nx1  --^>  %~3 ^(%RJ_SUFFIX%^).jpg  --  duplicate avoided
+echo  [DUP]    "%~nx1"  --^>  "%~3" ^(%RJ_SUFFIX%^).jpg  --  duplicate avoided
 set /a "duplicates+=1"
 ) || (
-echo  [FAIL]   %~nx1  --  Access denied or file locked
+echo  [FAIL]   "%~nx1"  --  Access denied or file locked
 set /a "failed+=1"
 )
 goto :eof

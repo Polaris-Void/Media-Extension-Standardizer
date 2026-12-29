@@ -19,7 +19,7 @@ set "duplicates=0"
 set "failed=0"
 echo.
 echo  [START]  Video Extension Standardizer
-echo  [DIR]    %~dp0  (including all subfolders)
+echo  [DIR]    "%~dp0"  (including all subfolders)
 echo  ============================================================
 echo.
 for /r "%~dp0" %%f in (
@@ -62,10 +62,10 @@ goto :eof
 :: their literal "!" characters; only the suffix counter uses it.
 if not exist "%~2%~3.mp4" (
 ren "%~1" "%~3.mp4" 2>nul && (
-echo  [OK]     %~nx1  --^>  %~3.mp4
+echo  [OK]     "%~nx1"  --^>  "%~3.mp4"
 set /a "count+=1"
 ) || (
-echo  [FAIL]   %~nx1  --  Access denied or file locked
+echo  [FAIL]   "%~nx1"  --  Access denied or file locked
 set /a "failed+=1"
 )
 goto :eof
@@ -79,10 +79,10 @@ goto RUN_loop
 )
 endlocal & set "RM_SUFFIX=%suffix%"
 ren "%~1" "%~3 (%RM_SUFFIX%).mp4" 2>nul && (
-echo  [DUP]    %~nx1  --^>  %~3 ^(%RM_SUFFIX%^).mp4  --  duplicate avoided
+echo  [DUP]    "%~nx1"  --^>  "%~3" ^(%RM_SUFFIX%^).mp4  --  duplicate avoided
 set /a "duplicates+=1"
 ) || (
-echo  [FAIL]   %~nx1  --  Access denied or file locked
+echo  [FAIL]   "%~nx1"  --  Access denied or file locked
 set /a "failed+=1"
 )
 goto :eof

@@ -6,7 +6,7 @@ English | [فارسی](README.FA.md)
 
 **Rename every image extension to .jpg and every video extension to .mp4 — recursively.**
 
-Two batch scripts walk the folder they sit in and **all its subfolders**, renaming recognized image files to `.jpg` (86 extensions: png, webp, heic, tiff, raw formats and more; `.gif` is deliberately skipped) and recognized video files to `.mp4` (46 extensions: mkv, mov, avi, webm and more). Name conflicts get a ` (1)`, ` (2)` suffix — nothing is overwritten or deleted.
+Two batch scripts walk the folder they sit in and **all its subfolders**, renaming recognized image files to `.jpg` (86 extensions: png, webp, heic, tiff, raw formats and more; `.gif` is deliberately skipped) and recognized video files to `.mp4` (44 extensions: mkv, mov, avi, webm and more). Name conflicts get a ` (1)`, ` (2)` suffix — nothing is overwritten or deleted.
 
 [![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#safety)
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](#requirements)
@@ -22,7 +22,7 @@ Two batch scripts walk the folder they sit in and **all its subfolders**, renami
 
 - **Recursive** — script folder plus every subfolder
 - **86 image extensions** → `.jpg`; `.jpg` and `.gif` are left alone
-- **46 video extensions** → `.mp4`; `.mp4` is left alone
+- **44 video extensions** → `.mp4`; `.mp4` is left alone
 - **Conflict-safe** — `photo.png` next to an existing `photo.jpg` becomes `photo (1).jpg`
 - Per-file `[OK]` / `[DUP]` / `[FAIL]` log and a final count summary
 - File names containing `!` survive intact (delayed expansion handled carefully)
