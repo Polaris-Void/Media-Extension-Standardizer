@@ -104,7 +104,11 @@ for /r "%~dp0" %%f in (
 *.rwz
 *.gpr
 ) do (
-call :RenameToJpg "%%f" "%%~dpf" "%%~nf"
+set "SRC=%%f"
+set "SRC_DIR=%%~dpf"
+set "SRC_BASE=%%~nf"
+set "SRC_NAME=%%~nxf"
+call :RenameToJpg
 )
 echo.
 set /a "total=count+duplicates+failed"
@@ -115,6 +119,7 @@ echo   Failed    : %failed%
 echo   ------------------------------------------------------------
 echo   Total     : %total%
 echo  ============================================================
+if not "%total%"=="%found%" echo  [NOTE] Confirmed %found% file(s) but processed %total%: files were added or removed between counting and renaming.
 echo.
 set "RC=0"
 if %failed% GTR 0 set "RC=1"
@@ -128,34 +133,39 @@ timeout /t 5
 exit /b 2
 
 :RenameToJpg
-:: %1 = full path of the source file
-:: %2 = directory of the source file (trailing backslash included)
-:: %3 = base file name without extension
-:: Renames the file to "<base>.jpg", or "<base> (N).jpg" when a file with
-:: that name already exists. Delayed expansion stays OFF so file names keep
-:: their literal "!" characters, including in the suffix branch:
-:: the counter is a plain %suffix% re-read on each goto loop pass.
-if not exist "%~2%~3.jpg" (
-ren "%~1" "%~3.jpg" 2>nul && (
-echo  [OK]     "%~nx1"  --^>  "%~3.jpg"
-set /a "count+=1"
-) || (
-echo  [FAIL]   "%~nx1"  --  could not rename (locked, permission, path too long or name conflict)
+:: SRC = full path, SRC_DIR = directory (trailing backslash included),
+:: SRC_BASE = base name without extension, SRC_NAME = name with extension.
+:: Passed through the environment, not as call arguments, so a file name
+:: containing %VAR% is never re-expanded by the call. Renames the file to
+:: "<base>.jpg", or "<base> (N).jpg" when that name already exists.
+:: Delayed expansion stays OFF so file names keep their literal "!"
+:: characters, including in the suffix branch: the counter is a plain
+:: %suffix% re-read on each goto loop pass. The ren result is tested
+:: with errorlevel (not an && / || chain), so a later echo can never
+:: turn a success into a second, failing count.
+if not exist "%SRC_DIR%%SRC_BASE%.jpg" (
+ren "%SRC%" "%SRC_BASE%.jpg" 2>nul
+if errorlevel 1 (
+echo  [FAIL]   "%SRC_NAME%"  --  could not rename (locked, permission, path too long or name conflict)
 set /a "failed+=1"
+) else (
+echo  [OK]     "%SRC_NAME%"  --^>  "%SRC_BASE%.jpg"
+set /a "count+=1"
 )
 goto :eof
 )
 set "suffix=1"
 :RUN_loop
-if exist "%~2%~3 (%suffix%).jpg" (
+if exist "%SRC_DIR%%SRC_BASE% (%suffix%).jpg" (
 set /a "suffix+=1"
 goto RUN_loop
 )
-ren "%~1" "%~3 (%suffix%).jpg" 2>nul && (
-echo  [DUP]    "%~nx1"  --^>  "%~3" ^(%suffix%^).jpg  --  duplicate avoided
-set /a "duplicates+=1"
-) || (
-echo  [FAIL]   "%~nx1"  --  could not rename (locked, permission, path too long or name conflict)
+ren "%SRC%" "%SRC_BASE% (%suffix%).jpg" 2>nul
+if errorlevel 1 (
+echo  [FAIL]   "%SRC_NAME%"  --  could not rename (locked, permission, path too long or name conflict)
 set /a "failed+=1"
+) else (
+echo  [DUP]    "%SRC_NAME%"  --^>  "%SRC_BASE%" ^(%suffix%^).jpg  --  duplicate avoided
+set /a "duplicates+=1"
 )
 goto :eof
