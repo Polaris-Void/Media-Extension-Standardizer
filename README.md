@@ -55,7 +55,7 @@ Windows 10/11, standard user rights (administrator only if the files live in pro
 - ⚠️ **Confirmation first, but no undo.** The script counts the matching files and asks before renaming anything; counting and renaming are two walks, so a file added or removed in between changes the processed total — the summary says so when the numbers differ. Once you confirm, every matching file in the whole subtree is renamed and there is no undo log. Test on a copy of a small folder first, and keep a backup of anything irreplaceable.
 - ⚠️ Subfolders are walked recursively; a junction inside the tree may be followed into its target, and hidden/system matching files may be skipped. Do not confirm in a tree containing junctions that point outside it.
 - ⚠️ Do not run it in a folder tree containing app/game assets, photo libraries managed by software, or anything that references files by name — those references will break.
-- Locked files or files without rename permission report `[FAIL]` (the message lists the possible causes) and the script exits non-zero if any file failed. A read-only attribute alone does **not** stop a rename — such files are renamed like any other.
+- Locked files or files without rename permission report `[FAIL]` (the message lists the possible causes) and the script exits non-zero if any file failed. A read-only attribute alone does **not** stop a rename — such files are renamed like any other. Exit codes: `0` success (including nothing to rename), `1` at least one file failed, `2` cancelled at the confirmation (nothing renamed).
 
 ## FAQ
 
